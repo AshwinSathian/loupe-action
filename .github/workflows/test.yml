@@ -195,7 +195,7 @@ jobs:
         continue-on-error: true
         with:
           urls: http://127.0.0.1:8801/clean.html
-          version: '2.1.1; touch "$RUNNER_TEMP/pwned"'
+          version: '2.3.0; touch "$RUNNER_TEMP/pwned"'
       - name: Version check
         env:
           OUTCOME: ${{ steps.badver.outcome }}
@@ -265,7 +265,7 @@ jobs:
           urls: http://127.0.0.1:8801/clean.html
           only: measure
       - name: Check the default version
-        run: test "$("$RUNNER_TEMP/loupe-review/node_modules/.bin/loupe" --version)" = "2.1.1"
+        run: test "$("$RUNNER_TEMP/loupe-review/node_modules/.bin/loupe" --version)" = "2.3.0"
 
   shell:
     name: Shell scripts

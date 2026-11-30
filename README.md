@@ -54,7 +54,7 @@ With `baseline` set, `fail-on` defaults to `new`. Fonts differ between machines,
 | Input | Default | |
 |---|---|---|
 | `urls` | required | Pages to check, one per line. `http` and `https` only. |
-| `version` | `2.1.1` | `loupe-review` version to install. Exact versions only. |
+| `version` | `2.3.0` | `loupe-review` version to install. Exact versions only. |
 | `only` | `measure,interact,stress` | Which checks to run. |
 | `browser` | `chromium` | `chromium`, `webkit` or `firefox`. WebKit is walked with Option-Tab, as Safari skips links on Tab. |
 | `widths` | loupe's defaults | Viewport widths in pixels, comma separated. |
