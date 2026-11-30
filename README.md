@@ -14,7 +14,7 @@ A GitHub Action that opens your pages in a real browser and checks what automate
 
 The report lands in the job summary. Only measured problems that no WCAG exception covers fail the step: text contrast, targets under 24 px with no spacing exception, a focusable control with no accessible name, a keyboard trap outside a dialog, and focus hidden entirely under fixed content. Heuristics, such as a missing focus style or text that clips under stress, are warnings.
 
-It is a CI gate, not an audit. Automated checks find part of what a manual accessibility review finds, so a clean run says these checks passed, not that the product is accessible. [How loupe compares with axe, Lighthouse and others](https://loupe.ashwinsathian.com/compare).
+It is a CI gate, not an audit. Automated checks find part of what a manual accessibility review finds, so a clean run says these checks passed, not that the product is accessible. [How loupe compares with axe, Lighthouse and others](https://github.com/AshwinSathian/loupe/blob/main/docs/comparison.md).
 
 ## Usage
 
