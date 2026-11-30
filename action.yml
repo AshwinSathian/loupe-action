@@ -11,9 +11,9 @@ inputs:
     description: Pages to check, one per line. Only http and https URLs.
     required: true
   version:
-    description: loupe-review version to install. Exact version only (for example 2.1.1).
+    description: loupe-review version to install. Exact version only (for example 2.3.0).
     required: false
-    default: "2.1.1"
+    default: "2.3.0"
   only:
     description: Which checks to run, comma separated, from measure, interact and stress.
     required: false
