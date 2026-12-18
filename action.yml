@@ -8,8 +8,25 @@ branding:
 
 inputs:
   urls:
-    description: Pages to check, one per line. Only http and https URLs.
-    required: true
+    description: Pages to check, one per line. Only http and https URLs. May be empty when sitemap is set.
+    required: false
+    default: ""
+  sitemap:
+    description: URL of a sitemap. Its pages on the same origin are checked as well as urls. Needs loupe-review 3.1.0 or later.
+    required: false
+    default: ""
+  max-pages:
+    description: How many sitemap pages to check. Empty uses loupe's default of 25. Only with sitemap.
+    required: false
+    default: ""
+  axe:
+    description: Also run axe-core and merge its violations (true or false). axe-core is not bundled - install it in the repository first (npm install --save-dev axe-core), and run this step from the folder that holds node_modules. Needs loupe-review 3.1.0 or later.
+    required: false
+    default: "false"
+  sarif:
+    description: Also write a SARIF 2.1.0 file for GitHub code scanning (true or false). Its path is the sarif output. Needs loupe-review 3.1.0 or later.
+    required: false
+    default: "false"
   version:
     description: loupe-review version to install. Exact version only (for example 3.1.0).
     required: false
@@ -62,6 +79,9 @@ outputs:
   json:
     description: Path to the JSON report, with every finding.
     value: ${{ steps.run.outputs.json }}
+  sarif:
+    description: Path to the SARIF file, when the sarif input is true.
+    value: ${{ steps.run.outputs.sarif }}
   exit-code:
     description: loupe's exit code. 0 passed, 1 findings at the fail-on level, 2 invalid input, page-load or browser error. Empty if the action failed before loupe ran (the install step).
     value: ${{ steps.run.outputs.exit-code }}
@@ -93,5 +113,9 @@ runs:
         LOUPE_FAIL_ON: ${{ inputs.fail-on }}
         LOUPE_SUMMARY: ${{ inputs.summary }}
         LOUPE_ALLOW_ERROR_STATUS: ${{ inputs.allow-error-status }}
+        LOUPE_SITEMAP: ${{ inputs.sitemap }}
+        LOUPE_MAX_PAGES: ${{ inputs.max-pages }}
+        LOUPE_AXE: ${{ inputs.axe }}
+        LOUPE_SARIF: ${{ inputs.sarif }}
         ACTION_PATH: ${{ github.action_path }}
       run: bash "$ACTION_PATH/scripts/run.sh"

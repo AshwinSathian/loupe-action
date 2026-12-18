@@ -49,11 +49,44 @@ npx -y loupe-review@3 http://localhost:3000/ http://localhost:3000/settings --ba
 
 With `baseline` set, `fail-on` defaults to `new`. Fonts differ between machines, and with them text widths and target sizes, so a baseline written on a laptop can disagree with one written on `ubuntu-latest`.
 
+### A whole site, with axe-core, in code scanning
+
+`sitemap`, `axe` and `sarif` need `loupe-review` 3.1.0 or later, the default from v2.1.0 of this action.
+
+```yaml
+permissions:
+  contents: read
+  security-events: write
+steps:
+  - uses: actions/checkout@v7
+  - run: npm ci   # axe-core must be in this project's node_modules
+  - uses: AshwinSathian/loupe-action@v2
+    id: loupe
+    with:
+      sitemap: http://localhost:3000/sitemap.xml
+      max-pages: 40
+      axe: true
+      sarif: true
+  - uses: github/codeql-action/upload-sarif@v4
+    if: always() && steps.loupe.outputs.sarif != ''
+    with:
+      sarif_file: ${{ steps.loupe.outputs.sarif }}
+      category: loupe
+```
+
+loupe does not ship axe-core. It loads the copy in the `node_modules` of the folder the step runs in, so add it to your project (`npm install --save-dev axe-core`) and install before this step. Without it, `axe: true` stops with exit code 2. axe-core's WCAG A and AA violations at serious or critical impact fail the step; its other violations are warnings.
+
+The upload step was not run against a real repository; the SARIF file was only checked for its shape.
+
 ## Inputs
 
 | Input | Default | |
 |---|---|---|
-| `urls` | required | Pages to check, one per line. `http` and `https` only. |
+| `urls` | required unless `sitemap` is set | Pages to check, one per line. `http` and `https` only. |
+| `sitemap` | none | URL of a sitemap. Its pages on the same origin are checked as well as `urls`. A sitemap index is read one level deep. |
+| `max-pages` | `25` | How many sitemap pages to check. The rest are named in the log as not measured. |
+| `axe` | `false` | Also run [axe-core](https://github.com/dequelabs/axe-core) and merge its violations into the same report and baseline. axe-core is not bundled: see below. |
+| `sarif` | `false` | Also write a SARIF 2.1.0 file. Its path is the `sarif` output. |
 | `version` | `3.1.0` | `loupe-review` version to install. Exact versions only. |
 | `only` | `measure,interact,stress` | Which checks to run. |
 | `browser` | `chromium` | `chromium`, `webkit` or `firefox`. WebKit is walked with Option-Tab, as Safari skips links on Tab. |
@@ -72,6 +105,7 @@ With `baseline` set, `fail-on` defaults to `new`. Fonts differ between machines,
 |---|---|
 | `markdown` | Path to the markdown report. Each run writes its own, so several runs in one job don't overwrite each other. Empty if loupe failed before writing it. |
 | `json` | Path to the JSON report, with every finding. |
+| `sarif` | Path to the SARIF file, when `sarif` is `true`. |
 | `exit-code` | `0` passed, `1` findings at the `fail-on` level, `2` invalid input, page-load or browser error. Empty if the action failed before loupe ran, for example on a bad `version`. |
 
 ## Baselines from CI
@@ -106,6 +140,6 @@ The action installs one exact version of `loupe-review` with `--ignore-scripts`,
 
 ## Versions
 
-`@v2` follows compatible releases. Pin a full tag (`@v2.1.0`) or a commit SHA if you want to review every change. A release's default `version` is the `loupe-review` it was tested with; a new release bumps it.
+`@v2` follows compatible releases. Pin a full tag (`@v2.2.0`) or a commit SHA if you want to review every change. A release's default `version` is the `loupe-review` it was tested with; a new release bumps it.
 
 MIT licensed. loupe is independent and not affiliated with Apple Inc.

@@ -250,6 +250,73 @@ jobs:
           test "$CODE" = "0"
           grep -q "## loupe" "$MD"
 
+      # 7b. sitemap, max-pages and sarif: no urls needed, one page measured, a SARIF file written.
+      - name: A sitemap is read, capped, and written as SARIF
+        id: sitemap
+        uses: ./
+        with:
+          sitemap: http://127.0.0.1:8801/sitemap.xml
+          max-pages: "1"
+          sarif: "true"
+          only: measure
+          fail-on: none
+      - name: Sitemap and SARIF check
+        env:
+          CODE: ${{ steps.sitemap.outputs.exit-code }}
+          JSON: ${{ steps.sitemap.outputs.json }}
+          SARIF: ${{ steps.sitemap.outputs.sarif }}
+        run: |
+          test "$CODE" = "0"
+          grep -q "clean.html" "$JSON"
+          ! grep -q "bad.html" "$JSON"
+          test "$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1])).version)' "$SARIF")" = "2.1.0"
+      - name: max-pages without sitemap is rejected
+        id: badmax
+        uses: ./
+        continue-on-error: true
+        with:
+          urls: http://127.0.0.1:8801/clean.html
+          max-pages: "3"
+      - name: An option in sitemap is rejected
+        id: badsitemap
+        uses: ./
+        continue-on-error: true
+        with:
+          sitemap: --md=/tmp/x
+      - name: axe without axe-core installed is an error, exit code 2
+        id: noaxe
+        uses: ./
+        continue-on-error: true
+        with:
+          urls: http://127.0.0.1:8801/bad.html
+          only: measure
+          axe: "true"
+      - name: Rejection checks
+        env:
+          BADMAX: ${{ steps.badmax.outputs.exit-code }}
+          BADSITEMAP: ${{ steps.badsitemap.outputs.exit-code }}
+          NOAXE: ${{ steps.noaxe.outputs.exit-code }}
+          SARIF: ${{ steps.noaxe.outputs.sarif }}
+        run: |
+          test "$BADMAX" = "2"
+          test "$BADSITEMAP" = "2"
+          test "$NOAXE" = "2"
+          test -z "$SARIF"
+      - name: Install axe-core as a project would
+        run: npm install --no-save --ignore-scripts axe-core@4.14.1
+      - name: axe findings are merged
+        id: axe
+        uses: ./
+        with:
+          urls: http://127.0.0.1:8801/bad.html
+          only: measure
+          axe: "true"
+          fail-on: none
+      - name: axe check
+        env:
+          JSON: ${{ steps.axe.outputs.json }}
+        run: grep -q '"axe-' "$JSON"
+
       # 8. Asking for another version installs that version, and going back installs the first again.
       - name: An older version is installed when asked for
         uses: ./

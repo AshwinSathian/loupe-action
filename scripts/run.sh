@@ -29,9 +29,21 @@ while IFS= read -r line; do
   fi
   urls+=("$line")
 done <<< "${LOUPE_URLS:-}"
-if [ "${#urls[@]}" -eq 0 ]; then
-  bad "urls is empty"
+sitemap="${LOUPE_SITEMAP:-}"
+if [ -n "$sitemap" ] && ! [[ "$sitemap" =~ ^https?://[^[:space:]]+$ ]]; then
+  bad "sitemap must start with http:// or https:// and contain no spaces"
 fi
+if [ "${#urls[@]}" -eq 0 ] && [ -z "$sitemap" ]; then
+  bad "urls is empty and no sitemap is set"
+fi
+max_pages="${LOUPE_MAX_PAGES:-}"
+if [ -n "$max_pages" ]; then
+  [ -n "$sitemap" ] || bad "max-pages needs sitemap"
+  [[ "$max_pages" =~ ^[1-9][0-9]{0,3}$ ]] || bad "max-pages must be a whole number from 1 to 9999, got '$(clean "$max_pages")'"
+fi
+for flag in "axe:${LOUPE_AXE:-false}" "sarif:${LOUPE_SARIF:-false}"; do
+  [[ "${flag#*:}" =~ ^(true|false)$ ]] || bad "${flag%%:*} must be true or false, got '$(clean "${flag#*:}")'"
+done
 
 timeout_ms="${LOUPE_TIMEOUT:-30000}"
 [[ "$timeout_ms" =~ ^[1-9][0-9]{0,8}$ ]] || bad "timeout must be a whole number of milliseconds from 1 to 999999999, got '$(clean "$timeout_ms")'"
@@ -43,14 +55,19 @@ fi
 out="$(mktemp -d "$dir/out.XXXXXX")"
 md="$out/loupe.md"
 json="$out/loupe.json"
+sarif="$out/loupe.sarif"
 
-args=("${urls[@]}" "--md=$md" "--json=$json" "--only=${LOUPE_ONLY:-measure,interact,stress}" "--browser=${LOUPE_BROWSER:-chromium}" "--timeout=$timeout_ms")
+args=(${urls[@]+"${urls[@]}"} "--md=$md" "--json=$json" "--only=${LOUPE_ONLY:-measure,interact,stress}" "--browser=${LOUPE_BROWSER:-chromium}" "--timeout=$timeout_ms")
 [ -n "${LOUPE_WIDTHS:-}" ] && args+=("--widths=$LOUPE_WIDTHS")
 [ -n "${LOUPE_WAIT_FOR:-}" ] && args+=("--wait-for=$LOUPE_WAIT_FOR")
 [ -n "${LOUPE_STORAGE_STATE:-}" ] && args+=("--storage-state=$LOUPE_STORAGE_STATE")
 [ -n "${LOUPE_BASELINE:-}" ] && args+=("--baseline=$LOUPE_BASELINE")
 [ -n "${LOUPE_FAIL_ON:-}" ] && args+=("--fail-on=$LOUPE_FAIL_ON")
 [ "${LOUPE_ALLOW_ERROR_STATUS:-false}" = "true" ] && args+=("--allow-error-status")
+[ -n "$sitemap" ] && args+=("--sitemap=$sitemap")
+[ -n "$max_pages" ] && args+=("--max-pages=$max_pages")
+[ "${LOUPE_AXE:-false}" = "true" ] && args+=("--axe")
+[ "${LOUPE_SARIF:-false}" = "true" ] && args+=("--sarif=$sarif")
 
 "$bin" "${args[@]}"
 code=$?
@@ -63,6 +80,7 @@ fi
 {
   [ -f "$md" ] && echo "markdown=$md"
   [ -f "$json" ] && echo "json=$json"
+  [ -f "$sarif" ] && echo "sarif=$sarif"
   echo "exit-code=$code"
 } >> "$GITHUB_OUTPUT"
 
