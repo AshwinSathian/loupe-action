@@ -54,7 +54,7 @@ With `baseline` set, `fail-on` defaults to `new`. Fonts differ between machines,
 | Input | Default | |
 |---|---|---|
 | `urls` | required | Pages to check, one per line. `http` and `https` only. |
-| `version` | `3.0.0` | `loupe-review` version to install. Exact versions only. |
+| `version` | `3.1.0` | `loupe-review` version to install. Exact versions only. |
 | `only` | `measure,interact,stress` | Which checks to run. |
 | `browser` | `chromium` | `chromium`, `webkit` or `firefox`. WebKit is walked with Option-Tab, as Safari skips links on Tab. |
 | `widths` | loupe's defaults | Viewport widths in pixels, comma separated. |
@@ -106,6 +106,6 @@ The action installs one exact version of `loupe-review` with `--ignore-scripts`,
 
 ## Versions
 
-`@v2` follows compatible releases. Pin a full tag (`@v2.0.0`) or a commit SHA if you want to review every change. A release's default `version` is the `loupe-review` it was tested with; a new release bumps it.
+`@v2` follows compatible releases. Pin a full tag (`@v2.1.0`) or a commit SHA if you want to review every change. A release's default `version` is the `loupe-review` it was tested with; a new release bumps it.
 
 MIT licensed. loupe is independent and not affiliated with Apple Inc.

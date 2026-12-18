@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0 (18 December 2026)
+
+Default `loupe-review` is now 3.1.0. Baselines and finding ids are unchanged from 3.0.0. The action's inputs are the same; 3.1.0's `--axe`, `--sitemap` and `--sarif` options have no inputs yet.
+
 ## 2.0.0 (18 December 2026)
 
 Default `loupe-review` is now 3.0.0. **Baselines must be re-created:** finding ids changed in 3.0.0, so a baseline written by `loupe-review` 2.x stops the step with exit code 2 and says to run `--update-baseline`. Write a new one with `npx -y loupe-review@3 <urls> --baseline loupe-baseline.json --update-baseline` on the runner image the check uses. To stay on the old checks, keep `@v1` or set `version: 2.4.3`. The action's inputs and outputs are unchanged. The action's own tests run against 3.0.0.
