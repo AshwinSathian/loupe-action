@@ -5,7 +5,7 @@
 A GitHub Action that opens your pages in a real browser and checks what automated scanners usually skip: a keyboard walk with real Tab presses (names, visible focus, traps, focus hidden under a fixed bar), contrast after compositing every translucent layer, target sizes, and stress modes (320 px reflow, WCAG text spacing, 200% text, longer translated text, right-to-left). No model and no API key. It runs [`loupe-review`](https://www.npmjs.com/package/loupe-review), the measuring half of [loupe](https://github.com/AshwinSathian/loupe).
 
 ```yaml
-- uses: AshwinSathian/loupe-action@v1
+- uses: AshwinSathian/loupe-action@v2
   with:
     urls: |
       http://localhost:3000/
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm ci && npm run build && (npm run start &) && npx wait-on http://localhost:3000
-      - uses: AshwinSathian/loupe-action@v1
+      - uses: AshwinSathian/loupe-action@v2
         with:
           urls: |
             http://localhost:3000/
@@ -44,7 +44,7 @@ jobs:
 Write a baseline once, on the same runner image the check uses, and commit it:
 
 ```bash
-npx -y loupe-review@2 http://localhost:3000/ http://localhost:3000/settings --baseline loupe-baseline.json --update-baseline
+npx -y loupe-review@3 http://localhost:3000/ http://localhost:3000/settings --baseline loupe-baseline.json --update-baseline
 ```
 
 With `baseline` set, `fail-on` defaults to `new`. Fonts differ between machines, and with them text widths and target sizes, so a baseline written on a laptop can disagree with one written on `ubuntu-latest`.
@@ -54,7 +54,7 @@ With `baseline` set, `fail-on` defaults to `new`. Fonts differ between machines,
 | Input | Default | |
 |---|---|---|
 | `urls` | required | Pages to check, one per line. `http` and `https` only. |
-| `version` | `2.4.3` | `loupe-review` version to install. Exact versions only. |
+| `version` | `3.0.0` | `loupe-review` version to install. Exact versions only. |
 | `only` | `measure,interact,stress` | Which checks to run. |
 | `browser` | `chromium` | `chromium`, `webkit` or `firefox`. WebKit is walked with Option-Tab, as Safari skips links on Tab. |
 | `widths` | loupe's defaults | Viewport widths in pixels, comma separated. |
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci && npm run build && (npm run start &) && npx wait-on http://localhost:3000
-      - run: npx -y loupe-review@2 http://localhost:3000/ --baseline loupe-baseline.json --update-baseline
+      - run: npx -y loupe-review@3 http://localhost:3000/ --baseline loupe-baseline.json --update-baseline
       - uses: actions/upload-artifact@v5
         with: { name: loupe-baseline, path: loupe-baseline.json }
 ```
@@ -106,6 +106,6 @@ The action installs one exact version of `loupe-review` with `--ignore-scripts`,
 
 ## Versions
 
-`@v1` follows compatible releases. Pin a full tag (`@v1.0.0`) or a commit SHA if you want to review every change. A release's default `version` is the `loupe-review` it was tested with; a new release bumps it.
+`@v2` follows compatible releases. Pin a full tag (`@v2.0.0`) or a commit SHA if you want to review every change. A release's default `version` is the `loupe-review` it was tested with; a new release bumps it.
 
 MIT licensed. loupe is independent and not affiliated with Apple Inc.

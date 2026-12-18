@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0 (18 December 2026)
+
+Default `loupe-review` is now 3.0.0. **Baselines must be re-created:** finding ids changed in 3.0.0, so a baseline written by `loupe-review` 2.x stops the step with exit code 2 and says to run `--update-baseline`. Write a new one with `npx -y loupe-review@3 <urls> --baseline loupe-baseline.json --update-baseline` on the runner image the check uses. To stay on the old checks, keep `@v1` or set `version: 2.4.3`. The action's inputs and outputs are unchanged. The action's own tests run against 3.0.0.
+
 ## 1.1.1 (17 December 2026)
 
 Default `loupe-review` is now 2.4.3. Its command-line checks are unchanged since 2.3.0; it runs on Playwright 1.66.0 (was 1.64.1), so the runner downloads that version's Chromium. The action's own tests run against it.
