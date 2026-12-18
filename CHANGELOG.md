@@ -1,8 +1,16 @@
 # Changelog
 
+## 2.2.0 (18 December 2026)
+
+Three inputs for options `loupe-review` gained in 3.1.0, and one output.
+
+- **`sitemap`** and **`max-pages`** check the pages a sitemap lists. `urls` may now be empty when `sitemap` is set.
+- **`axe`** also runs axe-core from your project's `node_modules` and merges its violations. axe-core is not bundled; without it the step stops with exit code 2.
+- **`sarif`** writes a SARIF 2.1.0 file, and the new `sarif` output holds its path, for `github/codeql-action/upload-sarif`.
+
 ## 2.1.0 (18 December 2026)
 
-Default `loupe-review` is now 3.1.0. Baselines and finding ids are unchanged from 3.0.0. The action's inputs are the same; 3.1.0's `--axe`, `--sitemap` and `--sarif` options have no inputs yet.
+Default `loupe-review` is now 3.1.0. Baselines and finding ids are unchanged from 3.0.0. The action's inputs are the same.
 
 ## 2.0.0 (18 December 2026)
 
