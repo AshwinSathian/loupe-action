@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0 (19 December 2026)
+
+Default `loupe-review` is now 3.2.0. Existing finding ids and baselines are unchanged. 3.2.0 adds measured failures (colour-only inline links, a missing or mismatched `lang`) and warnings (right-to-left text without `dir`, letter-spacing on cursive scripts), so a step with `fail-on` can fail on a page that passed before; run once with `--update-baseline` to accept them. The action's inputs are the same.
+
 ## 2.2.0 (18 December 2026)
 
 Three inputs for options `loupe-review` gained in 3.1.0, and one output.

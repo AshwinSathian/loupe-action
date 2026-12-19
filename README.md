@@ -87,7 +87,7 @@ The upload step was not run against a real repository; the SARIF file was only c
 | `max-pages` | `25` | How many sitemap pages to check. The rest are named in the log as not measured. |
 | `axe` | `false` | Also run [axe-core](https://github.com/dequelabs/axe-core) and merge its violations into the same report and baseline. axe-core is not bundled: see below. |
 | `sarif` | `false` | Also write a SARIF 2.1.0 file. Its path is the `sarif` output. |
-| `version` | `3.1.0` | `loupe-review` version to install. Exact versions only. |
+| `version` | `3.2.0` | `loupe-review` version to install. Exact versions only. |
 | `only` | `measure,interact,stress` | Which checks to run. |
 | `browser` | `chromium` | `chromium`, `webkit` or `firefox`. WebKit is walked with Option-Tab, as Safari skips links on Tab. |
 | `widths` | loupe's defaults | Viewport widths in pixels, comma separated. |

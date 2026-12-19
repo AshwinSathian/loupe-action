@@ -28,9 +28,9 @@ inputs:
     required: false
     default: "false"
   version:
-    description: loupe-review version to install. Exact version only (for example 3.1.0).
+    description: loupe-review version to install. Exact version only (for example 3.2.0).
     required: false
-    default: "3.1.0"
+    default: "3.2.0"
   only:
     description: Which checks to run, comma separated, from measure, interact and stress.
     required: false
