@@ -332,7 +332,7 @@ jobs:
           urls: http://127.0.0.1:8801/clean.html
           only: measure
       - name: Check the default version
-        run: test "$("$RUNNER_TEMP/loupe-review/node_modules/.bin/loupe" --version)" = "3.1.0"
+        run: test "$("$RUNNER_TEMP/loupe-review/node_modules/.bin/loupe" --version)" = "3.2.0"
 
   shell:
     name: Shell scripts
